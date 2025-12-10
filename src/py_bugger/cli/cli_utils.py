@@ -17,6 +17,7 @@ import click
 from py_bugger.cli import cli_messages
 from py_bugger.cli.config import pb_config
 from py_bugger.cli.config import SUPPORTED_EXCEPTION_TYPES
+from py_bugger.cli.config import SUPPORTED_OUTPUT_FORMATS
 
 
 def validate_config():
@@ -27,6 +28,7 @@ def validate_config():
         sys.exit()
 
     _validate_exception_type()
+    _validate_output_format()
 
     if pb_config.target_dir:
         _validate_target_dir()
@@ -75,6 +77,26 @@ def _validate_exception_type():
 
     # Invalid or unsupported exception type.
     msg = cli_messages.msg_unsupported_exception_type(pb_config.exception_type)
+    click.echo(msg)
+    sys.exit()
+
+
+def _validate_output_format():
+    """Make sure the output format is supported."""
+    if not pb_config.output_format:
+        # Default to text if not specified
+        pb_config.output_format = "text"
+        return
+
+    # Normalize to lowercase for case-insensitive comparison
+    output_format = pb_config.output_format.lower()
+
+    if output_format in SUPPORTED_OUTPUT_FORMATS:
+        pb_config.output_format = output_format
+        return
+
+    # Invalid output format
+    msg = cli_messages.msg_unsupported_output_format(pb_config.output_format)
     click.echo(msg)
     sys.exit()
 

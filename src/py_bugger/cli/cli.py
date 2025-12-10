@@ -44,6 +44,13 @@ from py_bugger.cli.config import pb_config
     is_flag=True,
     help="Enable verbose output.",
 )
+@click.option(
+    "--output-format",
+    "-o",
+    type=click.Choice(["text", "json"], case_sensitive=False),
+    default="text",
+    help="Output format: text or json.",
+)
 def cli(**kwargs):
     """Practice debugging, by intentionally introducing bugs into an existing codebase."""
     # Update pb_config using options passed through CLI call.

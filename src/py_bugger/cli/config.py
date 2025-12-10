@@ -10,6 +10,11 @@ SUPPORTED_EXCEPTION_TYPES = [
     "IndentationError",
 ]
 
+SUPPORTED_OUTPUT_FORMATS = [
+    "text",
+    "json",
+]
+
 
 @dataclass
 class PBConfig:
@@ -20,6 +25,7 @@ class PBConfig:
     num_bugs: int = 1
     ignore_git_status: bool = False
     verbose: bool = True
+    output_format: str = "text"
 
 
 pb_config = PBConfig()

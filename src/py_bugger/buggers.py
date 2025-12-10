@@ -134,10 +134,12 @@ def indentation_error_bugger(py_files):
 
 def _report_bug_added(path_modified):
     """Report that a bug was added."""
-    if pb_config.verbose:
-        print(f"Added bug to: {path_modified.as_posix()}")
-    else:
-        print(f"Added bug.")
+    # Only print in text mode; JSON output is handled at the end.
+    if pb_config.output_format == "text":
+        if pb_config.verbose:
+            print(f"Added bug to: {path_modified.as_posix()}")
+        else:
+            print(f"Added bug.")
 
 
 def _get_random_node(py_files, node_type):
