@@ -33,6 +33,19 @@ Introducing a ModuleNotFoundError...
 
 When you run the project again, it should fail with a `ModuleNotFoundError`.
 
+### Reproducible bug injection
+
+For testing or educational purposes, you can make bug injection deterministic by providing a seed value:
+
+```sh
+$ py-bugger --seed 42 -n 3
+```
+
+Using the same seed will produce the same bugs in the same locations across multiple runs. This is particularly useful for:
+- Creating reproducible test cases
+- Classroom demonstrations where everyone should see the same bugs
+- Debugging the debugger itself
+
 For more details, see the [Quick Start](https://py-bugger.readthedocs.io/en/latest/quick_start/) and [Usage](https://py-bugger.readthedocs.io/en/latest/usage/) pages in the official [docs](https://py-bugger.readthedocs.io/en/latest/).
 
 
